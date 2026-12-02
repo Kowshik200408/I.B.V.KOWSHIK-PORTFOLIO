@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Base CSS Variables - Default to Mixed Duo-Tone Theme */
+:root {
+  --bg-page: #0b1120;
+  --bg-surface: #141f36;
+  --bg-surface-glass: rgba(20, 31, 54, 0.88);
+  --border-color: #223252;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.16);
+}
+
+/* =========================================================================
+   MIXED THEME (Balanced Twilight Slate & Vibrant Cyan/Indigo Accents)
+   Comfortable on the eyes, never pitch-black, never blinding white
+   ========================================================================= */
+.theme-mixed,
+:root:not(.theme-light):not(.theme-dark):not(.theme-emerald):not(.theme-aurora) {
+  --bg-page: #0b1120;
+  --bg-surface: #141f36;
+  --bg-surface-glass: rgba(20, 31, 54, 0.88);
+  --border-color: #223252;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.16);
+  color: #f8fafc;
+  background-color: #0b1120;
+}
+
+.theme-mixed body {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+.theme-mixed header {
+  background-color: rgba(11, 17, 32, 0.88) !important;
+  border-color: #223252 !important;
+}
+
+.theme-mixed .bg-slate-950,
+.theme-mixed .bg-slate-950\/40,
+.theme-mixed .bg-slate-950\/50,
+.theme-mixed .bg-slate-950\/60,
+.theme-mixed .bg-slate-950\/80,
+.theme-mixed .bg-slate-950\/85 {
+  background-color: #0b1120 !important;
+}
+
+.theme-mixed .bg-slate-900,
+.theme-mixed .bg-slate-900\/40,
+.theme-mixed .bg-slate-900\/60,
+.theme-mixed .bg-slate-900\/70,
+.theme-mixed .bg-slate-900\/80,
+.theme-mixed .bg-slate-900\/90 {
+  background-color: #141f36 !important;
+  box-shadow: 0 4px 20px -2px rgba(2, 6, 23, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.theme-mixed .border-slate-800,
+.theme-mixed .border-slate-800\/40,
+.theme-mixed .border-slate-800\/60,
+.theme-mixed .border-slate-800\/80,
+.theme-mixed .border-slate-900 {
+  border-color: #223252 !important;
+}
+
+.theme-mixed .text-slate-100 {
+  color: #f8fafc !important;
+}
+
+.theme-mixed .text-slate-200 {
+  color: #e2e8f0 !important;
+}
+
+.theme-mixed .text-slate-300 {
+  color: #cbd5e1 !important;
+}
+
+.theme-mixed .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.theme-mixed .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Mixed Theme Duo-Tone Hero Gradient */
+.theme-mixed .hero-name-gradient {
+  background-image: linear-gradient(135deg, #ffffff 0%, #38bdf8 50%, #818cf8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.theme-mixed .hero-ambient-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.14), transparent 70%) !important;
+}
+
+/* Mixed Theme Interactive elements */
+.theme-mixed input,
+.theme-mixed textarea,
+.theme-mixed select {
+  background-color: #0f182c !important;
+  color: #f8fafc !important;
+  border-color: #26385a !important;
+}
+
+.theme-mixed input:focus,
+.theme-mixed textarea:focus,
+.theme-mixed select:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2) !important;
+}
+
+/* =========================================================================
+   LIGHT THEME (Clean, Crisp, Executive, High-Contrast)
+   ========================================================================= */
+.theme-light {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-glass: rgba(255, 255, 255, 0.96);
+  --border-color: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-accent: #0284c7;
+  --accent-glow: rgba(2, 132, 199, 0.08);
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+.theme-light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+.theme-light header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #e2e8f0 !important;
+}
+
+.theme-light .bg-slate-950,
+.theme-light .bg-slate-950\/40,
+.theme-light .bg-slate-950\/50,
+.theme-light .bg-slate-950\/60,
+.theme-light .bg-slate-950\/80,
+.theme-light .bg-slate-950\/85 {
+  background-color: #f8fafc !important;
+}
+
+.theme-light .bg-slate-900,
+.theme-light .bg-slate-900\/40,
+.theme-light .bg-slate-900\/60,
+.theme-light .bg-slate-900\/70,
+.theme-light .bg-slate-900\/80,
+.theme-light .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+}
+
+.theme-light .border-slate-800,
+.theme-light .border-slate-800\/40,
+.theme-light .border-slate-800\/60,
+.theme-light .border-slate-800\/80,
+.theme-light .border-slate-900 {
+  border-color: #e2e8f0 !important;
+}
+
+.theme-light .text-slate-100 {
+  color: #0f172a !important;
+}
+
+.theme-light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+.theme-light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.theme-light .text-slate-400 {
+  color: #475569 !important;
+}
+
+.theme-light .text-slate-500 {
+  color: #64748b !important;
+}
+
+.theme-light .text-slate-600 {
+  color: #94a3b8 !important;
+}
+
+.theme-light .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+.theme-light .text-cyan-400,
+.theme-light .text-cyan-300 {
+  color: #0284c7 !important;
+}
+
+.theme-light .bg-cyan-400 {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .bg-cyan-400:hover {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+}
+
+.theme-light .bg-cyan-500\/10,
+.theme-light .bg-cyan-500\/15,
+.theme-light .bg-cyan-600\/10,
+.theme-light .bg-cyan-950\/40 {
+  background-color: #f0f9ff !important;
+  border-color: #bae6fd !important;
+  color: #0369a1 !important;
+}
+
+.theme-light .text-slate-950 {
+  color: #ffffff !important;
+}
+
+.theme-light .hero-name-gradient {
+  background-image: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #0284c7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.theme-light .hero-ambient-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(2, 132, 199, 0.12), rgba(37, 99, 235, 0.08), transparent 70%) !important;
+}
+
+.theme-light input,
+.theme-light textarea,
+.theme-light select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light input:focus,
+.theme-light textarea:focus,
+.theme-light select:focus {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15) !important;
+}
+
+/* =========================================================================
+   DARK THEME (Obsidian Dark)
+   ========================================================================= */
+.theme-dark {
+  --bg-page: #090d16;
+  --bg-surface: #0f172a;
+  --bg-surface-glass: rgba(15, 23, 42, 0.85);
+  --border-color: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.12);
+  color: #f8fafc;
+  background-color: #090d16;
+}
+
+/* =========================================================================
+   EMERALD THEME (Cyber Matrix)
+   ========================================================================= */
+.theme-emerald {
+  --bg-page: #030706;
+  --bg-surface: #061911;
+  --bg-surface-glass: rgba(6, 25, 17, 0.85);
+  --border-color: #064e3b;
+  --text-main: #f0fdf4;
+  --text-muted: #86efac;
+  --text-accent: #10b981;
+  --accent-glow: rgba(16, 185, 129, 0.15);
+  color: #f0fdf4;
+  background-color: #030706;
+}
+
+.theme-emerald .bg-slate-950 {
+  background-color: #030706 !important;
+}
+.theme-emerald .bg-slate-900,
+.theme-emerald .bg-slate-900\/40,
+.theme-emerald .bg-slate-900\/60,
+.theme-emerald .bg-slate-900\/70 {
+  background-color: #061a12 !important;
+}
+.theme-emerald .border-slate-800,
+.theme-emerald .border-slate-800\/60,
+.theme-emerald .border-slate-800\/80,
+.theme-emerald .border-slate-900 {
+  border-color: #064e3b !important;
+}
+.theme-emerald .text-cyan-400 {
+  color: #34d399 !important;
+}
+.theme-emerald .text-cyan-300 {
+  color: #6ee7b7 !important;
+}
+
+
+/* =========================================================================
+   AURORA THEME (v3.0) - Deep plum with violet / rose glow
+   ========================================================================= */
+.theme-aurora {
+  --bg-page: #0d0819;
+  --bg-surface: #180f2e;
+  --bg-surface-glass: rgba(24, 15, 46, 0.88);
+  --border-color: #2c1f4d;
+  --text-main: #faf5ff;
+  --text-muted: #a99cc4;
+  --text-accent: #c084fc;
+  --accent-glow: rgba(192, 132, 252, 0.18);
+  color: #faf5ff;
+  background-color: #0d0819;
+}
+.theme-aurora body { background-color: #0d0819 !important; color: #faf5ff !important; }
+.theme-aurora header { background-color: rgba(13, 8, 25, 0.85) !important; border-color: #2c1f4d !important; }
+.theme-aurora .bg-slate-950,
+.theme-aurora .bg-slate-950\/40, .theme-aurora .bg-slate-950\/50, .theme-aurora .bg-slate-950\/60,
+.theme-aurora .bg-slate-950\/80, .theme-aurora .bg-slate-950\/85 { background-color: #0d0819 !important; }
+.theme-aurora .bg-slate-900,
+.theme-aurora .bg-slate-900\/40, .theme-aurora .bg-slate-900\/60, .theme-aurora .bg-slate-900\/70,
+.theme-aurora .bg-slate-900\/80, .theme-aurora .bg-slate-900\/90 {
+  background-color: #180f2e !important;
+  box-shadow: 0 4px 24px -4px rgba(10, 4, 24, 0.6), 0 0 0 1px rgba(192, 132, 252, 0.06);
+}
+.theme-aurora .bg-slate-800 { background-color: #241844 !important; }
+.theme-aurora .border-slate-800, .theme-aurora .border-slate-800\/40, .theme-aurora .border-slate-800\/60,
+.theme-aurora .border-slate-800\/80, .theme-aurora .border-slate-900, .theme-aurora .border-slate-700 { border-color: #2c1f4d !important; }
+.theme-aurora .text-slate-100 { color: #faf5ff !important; }
+.theme-aurora .text-slate-200 { color: #ede4fb !important; }
+.theme-aurora .text-slate-300 { color: #d4c7ec !important; }
+.theme-aurora .text-slate-400 { color: #a99cc4 !important; }
+.theme-aurora .text-slate-500 { color: #7f72a0 !important; }
+/* Re-map cyan accents to violet / rose */
+.theme-aurora .text-cyan-400, .theme-aurora .text-cyan-300, .theme-aurora .text-cyan-200, .theme-aurora .text-cyan-100 { color: #d8b4fe !important; }
+.theme-aurora .bg-cyan-400, .theme-aurora .bg-cyan-500 { background-color: #c084fc !important; color: #1a0b2e !important; }
+.theme-aurora .bg-cyan-400:hover, .theme-aurora .hover\:bg-cyan-300:hover { background-color: #d8b4fe !important; }
+.theme-aurora .bg-cyan-500\/10, .theme-aurora .bg-cyan-500\/15, .theme-aurora .bg-cyan-600\/10, .theme-aurora .bg-cyan-950\/40 {
+  background-color: rgba(192, 132, 252, 0.12) !important;
+  border-color: rgba(192, 132, 252, 0.3) !important;
+}
+.theme-aurora .border-cyan-400, .theme-aurora .border-cyan-500, .theme-aurora .border-cyan-500\/20,
+.theme-aurora .border-cyan-400\/40, .theme-aurora .border-cyan-800\/40 { border-color: rgba(192, 132, 252, 0.45) !important; }
+.theme-aurora .from-cyan-500, .theme-aurora .from-cyan-600, .theme-aurora .hover\:from-cyan-400:hover, .theme-aurora .hover\:from-cyan-500:hover { --tw-gradient-from: #a855f7 !important; }
+.theme-aurora .via-blue-500 { --tw-gradient-via: #d946ef !important; }
+.theme-aurora .to-indigo-600, .theme-aurora .to-blue-600, .theme-aurora .hover\:to-indigo-500:hover, .theme-aurora .hover\:to-blue-500:hover { --tw-gradient-to: #f43f5e !important; }
+.theme-aurora .hero-name-gradient {
+  background-image: linear-gradient(135deg, #ffffff 0%, #d8b4fe 45%, #f9a8d4 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+.theme-aurora .hero-ambient-glow {
+  background: radial-gradient(circle at 50% 30%, rgba(168, 85, 247, 0.28), rgba(244, 63, 94, 0.14), transparent 70%) !important;
+}
+.theme-aurora input, .theme-aurora textarea, .theme-aurora select {
+  background-color: #120b24 !important; color: #faf5ff !important; border-color: #33245a !important;
+}
+.theme-aurora input:focus, .theme-aurora textarea:focus, .theme-aurora select:focus {
+  border-color: #c084fc !important; box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.22) !important;
+}
+.theme-aurora ::selection { background: rgba(192, 132, 252, 0.35); }
+
+/* =========================================================================
+   Universal Scrollbar & Print Styles
+   ========================================================================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
